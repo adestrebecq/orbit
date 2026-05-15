@@ -1,26 +1,179 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg-void);
+  --color-foreground: var(--text-primary);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  /* Brand palette */
+  --gold: #d4af37;
+  --gold-light: #f0d060;
+  --gold-dark: #b8960c;
+  --copper: #b87333;
+
+  /* Dark space theme */
+  --bg-void: #060818;
+  --bg-deep: #080c1a;
+  --bg-dark: #0d1225;
+  --bg-card: #111827;
+  --bg-elevated: #1a2035;
+  --bg-hover: #1e2640;
+
+  /* Text */
+  --text-primary: #f0f4ff;
+  --text-secondary: #8892a8;
+  --text-muted: #4a5568;
+
+  /* Status colours */
+  --status-ground: #64748b;
+  --status-climbing: #f59e0b;
+  --status-cruising: #6366f1;
+  --status-moon: #d4af37;
+
+  /* Accents */
+  --accent-blue: #3b82f6;
+  --accent-purple: #8b5cf6;
+  --accent-green: #10b981;
+  --accent-red: #ef4444;
+
+  /* Glow */
+  --glow-gold: 0 0 20px rgba(212, 175, 55, 0.3), 0 0 40px rgba(212, 175, 55, 0.1);
+  --glow-blue: 0 0 20px rgba(59, 130, 246, 0.3);
+  --glow-purple: 0 0 20px rgba(139, 92, 246, 0.3);
+
+  /* Borders */
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-card: rgba(255, 255, 255, 0.08);
+  --border-gold: rgba(212, 175, 55, 0.3);
 }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.2); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(212, 175, 55, 0.4); }
+
+/* ─── Typography ─────────────────────────────────────────────────── */
+@layer base {
+  h1, h2, h3, h4 { font-family: 'Syne', sans-serif; font-weight: 700; }
+}
+
+/* ─── Gold gradient text ─────────────────────────────────────────── */
+.text-gold { color: var(--gold); }
+.text-gold-gradient {
+  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--copper) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Cards ──────────────────────────────────────────────────────── */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 16px;
+  transition: all 0.2s ease;
+}
+.card:hover {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: var(--bg-elevated);
+}
+.card-gold {
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(184, 147, 51, 0.04) 100%);
+  border: 1px solid var(--border-gold);
+}
+
+/* ─── Glass ──────────────────────────────────────────────────────── */
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ─── Glow ───────────────────────────────────────────────────────── */
+.glow-gold { box-shadow: var(--glow-gold); }
+
+/* ─── Status colours ─────────────────────────────────────────────── */
+.status-ground { color: var(--status-ground); }
+.status-climbing { color: var(--status-climbing); }
+.status-cruising { color: var(--status-cruising); }
+.status-moon { color: var(--status-moon); }
+
+/* ─── Progress bar ───────────────────────────────────────────────── */
+.progress-bar { height: 4px; background: rgba(255,255,255,0.08); border-radius: 2px; overflow: hidden; }
+.progress-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+}
+
+/* ─── Room states ────────────────────────────────────────────────── */
+.room-locked { opacity: 0.35; filter: grayscale(0.9); pointer-events: none; }
+.room-in-progress { animation: pulse-glow 2.5s ease-in-out infinite; }
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(212,175,55,0.25); }
+  50% { box-shadow: 0 0 20px 4px rgba(212,175,55,0.12); }
+}
+
+/* ─── Badge unlock animation ─────────────────────────────────────── */
+@keyframes badge-unlock {
+  0% { transform: scale(0) rotate(-180deg); opacity: 0; }
+  60% { transform: scale(1.2) rotate(10deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+.badge-unlock { animation: badge-unlock 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+/* ─── Commander frame ────────────────────────────────────────────── */
+.commander-frame {
+  border: 1px solid var(--border-gold);
+  background: linear-gradient(135deg, rgba(212,175,55,0.06) 0%, rgba(12,8,24,0.95) 100%);
+  border-radius: 12px;
+  position: relative;
+}
+.commander-frame::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, var(--gold), transparent 60%);
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+/* ─── Orbit loader ───────────────────────────────────────────────── */
+@keyframes orbit-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.orbit-loader {
+  width: 40px; height: 40px;
+  border: 2px solid rgba(212,175,55,0.1);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: orbit-spin 0.8s linear infinite;
+}
+
+/* ─── Page entrance ──────────────────────────────────────────────── */
+@keyframes fade-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+.page-enter { animation: fade-up 0.4s ease forwards; }
+
+/* ─── Starfield bg ───────────────────────────────────────────────── */
+.starfield {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(99,102,241,0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(212,175,55,0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(59,130,246,0.03) 0%, transparent 50%);
 }
